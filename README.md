@@ -73,7 +73,14 @@ The Streamlit application allows non-technical users to:
 *Feature Inspector Check (Scenario B):* `job_tenure_share = 0.3333`, `income_per_exp_year = 316666.6667` (no `NaN` or `inf` values).
 
 ### Screenshots
-Validation screenshots are kept locally from the Streamlit testing session; upload PNGs to an `assets/` folder in this repository if you want embedded previews in the README.
+## Screenshots & Validation Runs
+
+| Scenario | Pipeline | Threshold | Key Output | Preview |
+| :--- | :--- | :---: | :--- | :--- |
+| Scenario A — Lower-Risk Profile | Random Forest (Comparison — Best) | `0.50` | `39.83%` — Lower Risk (`0`) | ![Scenario A Lower Risk](assets/scenario_a_lower_risk.png) |
+| Scenario B — Higher-Risk / Flagged Profile | Random Forest (Comparison — Best) | `0.50` | `55.77%` — Flagged (`1`) | ![Scenario B Higher Risk](assets/scenario_b_higher_risk.png) |
+| Threshold Flip Check | Random Forest (Comparison — Best) | `0.60` | `55.77%` — Lower Risk (`0`) | ![Threshold Flip 0.60](assets/threshold_flip_060.png) |
+| Custom Borderline Profile | Logistic Regression (Primary Baseline) | `0.50` | `55.32%` — Flagged (`1`) | ![Custom Borderline Profile](assets/custom_borderline.png) |
 
 ## 8. Running the Project Locally
 1. Clone the repository: `git clone https://github.com/mubataalisontanaka-hub/loan-default-app.git`
