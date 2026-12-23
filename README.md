@@ -6,7 +6,7 @@
 
 * **Live Deployed App:** [Loan Default Risk Prototype](https://loan-default-app-bg5pvdqwpbktryzqb55p69.streamlit.app)
 * **GitHub Repository:** [mubataalisontanaka-hub/loan-default-app](https://github.com/mubataalisontanaka-hub/loan-default-app)
-* **Google Colab Notebook:** [loan_default_analysis.ipynb](https://colab.research.google.com/drive/1zJxPj0f9E6LiAjWUUnNIFiv_pWDTKDnb)
+* **Google Colab Notebook:** [Tanaka_Mubata_loan_default_analysis.ipynb](https://colab.research.google.com/drive/1zJxPj0f9E6LiAjWUUnNIFiv_pWDTKDnb)
 
 ---
 
@@ -44,9 +44,3 @@ Lending institutions face significant financial loss when approving loans for ap
   * *Streamlit Community Cloud (Deployment):* Python `3.12` (configured via Advanced Settings)
 
 ## 6. Model Evaluation Results & Selection
-
-Evaluated on the 50,400-row held-out test set at a classification threshold of `0.50` (no-skill PR-AUC baseline = `0.1230`):
-
-| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC | TN | FP | FN | TP |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Logistic Regression** | `0.5734` | `0.1643` | `0.6043` | `0.2584` | `0.6244` | `0.1843` | `25,152` | `19,049` | `2,45
