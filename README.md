@@ -44,3 +44,52 @@ Lending institutions face significant financial loss when approving loans for ap
   * *Streamlit Community Cloud (Deployment):* Python `3.12` (configured via Advanced Settings)
 
 ## 6. Model Evaluation Results & Selection
+
+Evaluated on the 50,400-row held-out test set at a classification threshold of `0.50` (no-skill PR-AUC baseline = `0.1230`):
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | PR-AUC | TN | FP | FN | TP |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Logistic Regression** | 0.5734 | 0.1643 | 0.6043 | 0.2584 | 0.6244 | 0.1843 | 25,152 | 19,049 | 2,453 | 3,746 |
+| **Random Forest** | 0.7047 | 0.2325 | 0.6090 | 0.3365 | 0.7216 | 0.2971 | 31,741 | 12,460 | 2,424 | 3,775 |
+
+**Justification for Selected Model:**  
+**Random Forest** was selected as the best-performing model because it outperforms Logistic Regression across every ranking and thresholded metric—most notably achieving higher **ROC-AUC** (`0.7216` vs. `0.6244`), **PR-AUC** (`0.2971` vs. `0.1843`), and **F1-score** (`0.3365` vs. `0.2584`) by capturing non-linear patterns that linear boundaries miss. Because the dataset is imbalanced (~87.7% non-default), accuracy alone is misleading; Random Forest catches slightly more actual defaults (3,775 vs. 3,746, **Recall** `0.6090` vs. `0.6043`) while drastically reducing false positives (12,460 vs. 19,049), meaning far fewer creditworthy applicants would be unnecessarily flagged or denied. Logistic Regression is retained in the deployed app as an interpretable linear baseline for side-by-side comparison.
+
+## 7. Application Description & Validation
+The Streamlit application allows non-technical users to:
+* Switch between the saved **Logistic Regression** and **Random Forest** pipelines.
+* Adjust the **Classification Threshold** slider dynamically to reflect business risk appetite.
+* Load built-in **Demo Examples** (Scenario A: Lower-Risk; Scenario B: Higher-Risk) or enter a custom applicant profile.
+* Inspect the **Engineered Features** passed into the pipeline to verify finite, leak-free calculations.
+
+### Verified Live App Test Runs
+| Test Scenario | Threshold | Logistic Regression | Random Forest |
+| :--- | :--- | :--- | :--- |
+| **Scenario A (Lower-Risk)** | `0.50` | `23.23%` — `0 (Not Flagged)` | `39.83%` — `0 (Not Flagged)` |
+| **Scenario B (Higher-Risk)** | `0.50` | `57.99%` — `1 (Flagged)` | `55.77%` — `1 (Flagged)` |
+| **Scenario B (Threshold Flip)** | `0.60` | `57.99%` — `0 (Not Flagged)` | `55.77%` — `0 (Not Flagged)` |
+| **Custom Borderline Profile** | `0.50` | `55.32%` — `1 (Flagged)` | `48.69%` — `0 (Not Flagged)` |
+
+*Feature Inspector Check (Scenario B):* `job_tenure_share = 0.3333`, `income_per_exp_year = 316666.6667` (no `NaN` or `inf` values).
+
+### Screenshots
+> *Tip: Upload your validation screenshots to an `assets/` folder in this repo and update the filenames if needed.*
+* `![Scenario A Lower Risk](assets/scenario_a.png)`
+* `![Scenario B Higher Risk](assets/scenario_b.png)`
+* `![Threshold Flip 0.60](assets/threshold_060.png)`
+
+## 8. Running the Project Locally
+```bash
+# 1. Clone the repository
+git clone [https://github.com/mubataalisontanaka-hub/loan-default-app.git](https://github.com/mubataalisontanaka-hub/loan-default-app.git)
+cd loan-default-app
+
+# 2. (Optional) Create and activate a virtual environment (Python 3.12 recommended)
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Run the Streamlit app
+streamlit run app.py
