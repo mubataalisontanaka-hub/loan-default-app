@@ -72,7 +72,6 @@ The Streamlit application allows non-technical users to:
 
 *Feature Inspector Check (Scenario B):* `job_tenure_share = 0.3333`, `income_per_exp_year = 316666.6667` (no `NaN` or `inf` values).
 
-### Screenshots
 ## Screenshots & Validation Runs
 
 | Scenario | Pipeline | Threshold | Key Output | Preview |
