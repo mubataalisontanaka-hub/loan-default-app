@@ -73,23 +73,20 @@ The Streamlit application allows non-technical users to:
 *Feature Inspector Check (Scenario B):* `job_tenure_share = 0.3333`, `income_per_exp_year = 316666.6667` (no `NaN` or `inf` values).
 
 ### Screenshots
-> *Tip: Upload your validation screenshots to an `assets/` folder in this repo and update the filenames if needed.*
-* `![Scenario A Lower Risk](assets/scenario_a.png)`
-* `![Scenario B Higher Risk](assets/scenario_b.png)`
-* `![Threshold Flip 0.60](assets/threshold_060.png)`
+Validation screenshots are kept locally from the Streamlit testing session; upload PNGs to an `assets/` folder in this repository if you want embedded previews in the README.
 
 ## 8. Running the Project Locally
-```bash
-# 1. Clone the repository
-git clone [https://github.com/mubataalisontanaka-hub/loan-default-app.git](https://github.com/mubataalisontanaka-hub/loan-default-app.git)
-cd loan-default-app
+1. Clone the repository: `git clone https://github.com/mubataalisontanaka-hub/loan-default-app.git`
+2. Enter the folder: `cd loan-default-app`
+3. (Optional) Create and activate a virtual environment (Python 3.12 recommended):
+   * `python -m venv venv`
+   * `source venv/bin/activate` (Windows: `venv\Scripts\activate`)
+4. Install dependencies: `pip install -r requirements.txt`
+5. Run the Streamlit app: `streamlit run app.py`
 
-# 2. (Optional) Create and activate a virtual environment (Python 3.12 recommended)
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the Streamlit app
-streamlit run app.py
+## 9. Limitations & Future Improvements
+* **Missing Credit Bureau Features:** Real-world underwriting relies on credit scores, repayment history, and debt-to-income ratios not present in this dataset.
+* **Dataset Representativeness & Synthetic Traits:** EDA identified uniformly flat income/age distributions, tightly bounded `CURRENT_HOUSE_YRS` (10–14), and `Experience > (Age - 16)` anomalies, limiting real-world generalization.
+* **Proxy-Bias & Fairness Risks:** Variables such as age, marital status, housing, profession, and location can act as proxies for protected attributes; predictions require human analyst oversight.
+* **Academic / Prototype Scope:** Not a validated production credit-scoring system.
+* **Future Work:** Add SHAP/feature-attribution explanations per applicant, align Colab and deployment Python versions (`3.12`), perform cross-validation and probability calibration, and evaluate fairness metrics across demographic groups.
